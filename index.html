@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026年イラン危機 ── 背景・分析・展望</title>
+<meta name="description" content="2026年イラン危機に関する包括的な情勢分析レポート。歴史的背景、地政学、核開発問題、今後のシナリオを図表付きで解説。">
+<style>
+  :root {
+    --primary: #1a3a5c;
+    --secondary: #c0392b;
+    --accent: #2980b9;
+    --accent2: #e67e22;
+    --accent3: #27ae60;
+    --bg: #f8f9fa;
+    --text: #2c3e50;
+    --text-light: #555;
+    --border: #e0e0e0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+    font-size: 16px;
+    line-height: 1.85;
+    color: var(--text);
+    background: var(--bg);
+  }
+
+  /* ===== COVER ===== */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(135deg, #0f2439 0%, #1a3a5c 40%, #2c5f8a 70%, #1a3a5c 100%);
+    color: white;
+    padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(192,57,43,0.15) 0%, transparent 60%);
+  }
+  .cover > * { position: relative; z-index: 1; }
+  .cover h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .cover-accent {
+    width: 80px; height: 4px;
+    background: var(--secondary);
+    margin: 20px auto;
+    border-radius: 2px;
+  }
+  .cover h2 {
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    opacity: 0.9;
+  }
+  .cover .date {
+    font-size: 1rem;
+    margin-top: 30px;
+    padding: 8px 28px;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 4px;
+    opacity: 0.8;
+  }
+  .cover .subtitle {
+    font-size: 0.95rem;
+    margin-top: 12px;
+    opacity: 0.6;
+  }
+  .scroll-hint {
+    margin-top: 60px;
+    opacity: 0.5;
+    animation: bounce 2s infinite;
+    font-size: 0.85rem;
+  }
+  .scroll-hint span { display: block; font-size: 1.5rem; }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  /* ===== NAVIGATION ===== */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    background: rgba(26,58,92,0.97);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    padding: 0;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-inner::-webkit-scrollbar { height: 0; }
+  .nav-bar a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.8rem;
+    padding: 14px 14px;
+    white-space: nowrap;
+    transition: color 0.2s, border-bottom 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+  .nav-bar a:hover, .nav-bar a.active {
+    color: white;
+    border-bottom-color: var(--secondary);
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  .content {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ===== TOC ===== */
+  .toc {
+    background: white;
+    border-radius: 12px;
+    padding: 40px 48px;
+    margin: 48px 0;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  }
+  .toc h2 {
+    font-size: 1.5rem;
+    color: var(--primary);
+    border-bottom: 3px solid var(--primary);
+    padding-bottom: 8px;
+    margin-bottom: 24px;
+  }
+  .toc-item {
+    padding: 6px 0;
+    border-bottom: 1px dotted var(--border);
+  }
+  .toc-item a {
+    text-decoration: none;
+    color: var(--text);
+    transition: color 0.2s;
+  }
+  .toc-item a:hover { color: var(--accent); }
+  .toc-item.chapter {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1.05rem;
+    margin-top: 12px;
+    border-bottom: none;
+  }
+  .toc-item.section { padding-left: 24px; color: var(--text-light); }
+
+  /* ===== CHAPTERS ===== */
+  .chapter-section {
+    background: white;
+    border-radius: 12px;
+    padding: 48px;
+    margin: 36px 0;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  }
+
+  h1.chapter-title {
+    font-size: 1.6rem;
+    color: var(--primary);
+    border-left: 6px solid var(--secondary);
+    padding: 12px 0 12px 18px;
+    margin: 0 0 28px -48px;
+    padding-left: 42px;
+    background: linear-gradient(90deg, #f0f4f8 0%, white 100%);
+    border-radius: 0 8px 8px 0;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    color: var(--primary);
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 6px;
+    margin: 36px 0 16px;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    color: var(--accent);
+    margin: 24px 0 10px;
+    padding-left: 12px;
+    border-left: 3px solid var(--accent);
+  }
+
+  p { margin: 10px 0; text-align: justify; }
+
+  strong { color: var(--primary); }
+
+  /* ===== BOXES ===== */
+  .highlight-box {
+    background: #fff8e1;
+    border-left: 4px solid #f39c12;
+    padding: 16px 20px;
+    margin: 20px 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.95rem;
+  }
+  .danger-box {
+    background: #fde8e8;
+    border-left: 4px solid var(--secondary);
+    padding: 16px 20px;
+    margin: 20px 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.95rem;
+  }
+  .info-box {
+    background: #e8f4fd;
+    border-left: 4px solid var(--accent);
+    padding: 16px 20px;
+    margin: 20px 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.95rem;
+  }
+
+  /* ===== TABLES ===== */
+  .table-wrapper { overflow-x: auto; margin: 18px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  thead th {
+    background: var(--primary);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+  }
+  tbody td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  tbody tr:nth-child(even) { background: #f8f9fa; }
+
+  /* ===== CHARTS ===== */
+  .chart-container {
+    text-align: center;
+    margin: 28px 0;
+  }
+  .chart-container img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: zoom-in;
+  }
+  .chart-container img:hover {
+    transform: scale(1.01);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  }
+  .chart-caption {
+    font-size: 0.82rem;
+    color: #999;
+    margin-top: 8px;
+    font-style: italic;
+  }
+
+  /* ===== LISTS ===== */
+  ul, ol { margin: 10px 0 10px 24px; }
+  li { margin: 5px 0; }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 2px solid var(--primary);
+    margin-top: 48px;
+    color: #999;
+    font-size: 0.85rem;
+  }
+
+  /* ===== LIGHTBOX ===== */
+  .lightbox {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    cursor: zoom-out;
+  }
+  .lightbox.active { display: flex; }
+  .lightbox img {
+    max-width: 95vw;
+    max-height: 95vh;
+    border-radius: 8px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
+  }
+
+  /* ===== BACK TO TOP ===== */
+  .back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 48px;
+    height: 48px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 99;
+  }
+  .back-to-top.visible { opacity: 1; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .chapter-section { padding: 28px 20px; }
+    h1.chapter-title {
+      margin-left: -20px;
+      padding-left: 26px;
+      font-size: 1.3rem;
+    }
+    .toc { padding: 28px 24px; }
+    .nav-bar a { font-size: 0.75rem; padding: 12px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== COVER ===== -->
+<section class="cover" id="top">
+  <h1>2026年イラン危機</h1>
+  <div class="cover-accent"></div>
+  <h2>背景・分析・展望</h2>
+  <div class="date">2026年3月1日時点</div>
+  <div class="subtitle">情勢分析レポート</div>
+  <div class="scroll-hint">
+    <span>&darr;</span>
+    スクロールして読む
+  </div>
+</section>
+
+<!-- ===== NAVIGATION ===== -->
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <a href="#toc">目次</a>
+    <a href="#ch1">1. 攻撃</a>
+    <a href="#ch2">2. 歴史</a>
+    <a href="#ch3">3. 地政学</a>
+    <a href="#ch4">4. 核開発</a>
+    <a href="#ch5">5. 軍事力</a>
+    <a href="#ch6">6. ホルムズ</a>
+    <a href="#ch7">7. 国際秩序</a>
+    <a href="#ch8">8. 展望</a>
+  </div>
+</nav>
+
+<main class="content">
+
+<!-- ===== TOC ===== -->
+<div class="toc" id="toc">
+  <h2>目 次</h2>
+  <div class="toc-item chapter"><a href="#ch1">第1章　何が起きたのか ── 2026年2月28日の攻撃</a></div>
+  <div class="toc-item section"><a href="#s1-1">1.1 攻撃の経緯と規模</a></div>
+  <div class="toc-item section"><a href="#s1-2">1.2 ハメネイ師死亡と指導部の壊滅</a></div>
+  <div class="toc-item section"><a href="#s1-3">1.3 イランの報復宣言と現在の状況</a></div>
+
+  <div class="toc-item chapter"><a href="#ch2">第2章　なぜイランは「敵」になったのか ── 歴史的背景</a></div>
+  <div class="toc-item section"><a href="#s2-1">2.1 パフラヴィー朝と米国の蜜月</a></div>
+  <div class="toc-item section"><a href="#s2-2">2.2 イラン革命（1979年）</a></div>
+  <div class="toc-item section"><a href="#s2-3">2.3 米国大使館占拠事件と決定的な断絶</a></div>
+  <div class="toc-item section"><a href="#s2-4">2.4 シーア派とスンナ派：1400年の分裂の構造</a></div>
+
+  <div class="toc-item chapter"><a href="#ch3">第3章　中東の地政学 ── 誰が誰の味方なのか</a></div>
+  <div class="toc-item section"><a href="#s3-1">3.1 パレスチナ問題：100年の対立の原点</a></div>
+  <div class="toc-item section"><a href="#s3-2">3.2 イスラエルの建国・孤立・アブラハム合意</a></div>
+  <div class="toc-item section"><a href="#s3-3">3.3 サウジアラビア：スンナ派の盟主のジレンマ</a></div>
+  <div class="toc-item section"><a href="#s3-4">3.4 「抵抗の枢軸」：代理戦争ネットワーク</a></div>
+  <div class="toc-item section"><a href="#s3-5">3.5 イラン・イラク戦争からフセイン政権崩壊まで</a></div>
+  <div class="toc-item section"><a href="#s3-6">3.6 中東関係性マップ</a></div>
+
+  <div class="toc-item chapter"><a href="#ch4">第4章　核開発問題</a></div>
+  <div class="toc-item section"><a href="#s4-1">4.1 ウラン濃縮技術と核兵器のハードル</a></div>
+  <div class="toc-item section"><a href="#s4-2">4.2 核合意（JCPOA）の締結と崩壊</a></div>
+  <div class="toc-item section"><a href="#s4-3">4.3 「核を持たなければ攻撃される」という教訓</a></div>
+  <div class="toc-item section"><a href="#s4-4">4.4 イスラエルの核保有と二重基準</a></div>
+
+  <div class="toc-item chapter"><a href="#ch5">第5章　イランの体制と軍事力</a></div>
+  <div class="toc-item section"><a href="#s5-1">5.1 最高指導者を頂点とする神権政治の構造</a></div>
+  <div class="toc-item section"><a href="#s5-2">5.2 正規軍と革命防衛隊の二重構造</a></div>
+  <div class="toc-item section"><a href="#s5-3">5.3 中東軍事力ランキング</a></div>
+  <div class="toc-item section"><a href="#s5-4">5.4 ハメネイ師死亡後の権力空白</a></div>
+
+  <div class="toc-item chapter"><a href="#ch6">第6章　ホルムズ海峡 ── 世界経済の急所</a></div>
+  <div class="toc-item section"><a href="#s6-1">6.1 世界の石油供給の20%が通過する海峡</a></div>
+  <div class="toc-item section"><a href="#s6-2">6.2 封鎖された場合の影響</a></div>
+  <div class="toc-item section"><a href="#s6-3">6.3 日本への影響</a></div>
+
+  <div class="toc-item chapter"><a href="#ch7">第7章　国際秩序の限界</a></div>
+  <div class="toc-item section"><a href="#s7-1">7.1 国連安保理はなぜ止められないのか</a></div>
+  <div class="toc-item section"><a href="#s7-2">7.2 NATOの役割と限界</a></div>
+  <div class="toc-item section"><a href="#s7-3">7.3 覇権国の構造的インセンティブ</a></div>
+  <div class="toc-item section"><a href="#s7-4">7.4 中国・ロシアの立場と「新冷戦」の可能性</a></div>
+  <div class="toc-item section"><a href="#s7-5">7.5 ベネズエラの前例が意味すること</a></div>
+
+  <div class="toc-item chapter"><a href="#ch8">第8章　今後の展望</a></div>
+  <div class="toc-item section"><a href="#s8-1">8.1 最大の変数：トランプ政権は何を目指しているのか</a></div>
+  <div class="toc-item section"><a href="#s8-2">8.2 短期：報復の連鎖が最大のリスク</a></div>
+  <div class="toc-item section"><a href="#s8-3">8.3 中期：3つのシナリオ</a></div>
+  <div class="toc-item section"><a href="#s8-4">8.4 体制転覆の蓋然性</a></div>
+  <div class="toc-item section"><a href="#s8-5">8.5 長期的な構造変化</a></div>
+  <div class="toc-item section"><a href="#s8-6">8.6 結論：最も現実的な見通し</a></div>
+</div>
+
+<!-- ===== CHAPTER 1 ===== -->
+<section class="chapter-section" id="ch1">
+<h1 class="chapter-title">第1章　何が起きたのか ── 2026年2月28日の攻撃</h1>
+
+<div class="chart-container">
+  <img src="assets/charts/timeline.png" alt="年表" loading="lazy">
+  <div class="chart-caption">図1-1：米国・イラン関係の主要事件年表（1953年〜2026年）</div>
+</div>
+
+<h2 id="s1-1">1.1 攻撃の経緯と規模</h2>
+<p>2026年2月28日、米軍とイスラエル軍はイランに対する共同軍事作戦「Operation Epic Fury（エピック・フューリー作戦）」を開始した。テヘランをはじめ、イスファハン、コムなど複数の都市で爆発が確認された。攻撃の標的は、イランの核開発関連施設、革命防衛隊の拠点、最高指導者や政府高官の関連施設とされる。</p>
+<p>米国政府高官は、イランによる先制攻撃の兆候を把握したことが攻撃開始の直接的な引き金だったと説明した。トランプ大統領は自身のSNSに動画を投稿し「米軍はイランで大規模な戦闘作戦を開始した」と表明した。</p>
+<div class="danger-box">
+  <strong>民間人被害：</strong>イラン南部ミナブの学校でイスラエルの攻撃により50人以上が死亡したとの報道もあり、民間人の被害も発生している。
+</div>
+
+<h2 id="s1-2">1.2 ハメネイ師死亡と指導部の壊滅</h2>
+<p>トランプ大統領は同日、イラン最高指導者ハメネイ師が死亡したと発表した。イスラエル軍もまた、革命防衛隊のパクプール司令官や国家安全保障会議のシャムハニ書記など複数の高官の殺害を発表した。これは2025年6月の「12日間戦争」で革命防衛隊司令官サラミが殺害されたのに続く、組織トップの連続的喪失であり、イランの指揮系統に深刻な空白を生じさせている。</p>
+<p>イランの国家安全保障評議会のラリジャニ事務局長は、ハメネイ師の死亡を受け、次期指導者が決まるまでの暫定的な評議会の設置方針を表明した。しかし、戦時下での権力移行がどこまで機能するかは極めて不透明だ。</p>
+
+<h2 id="s1-3">1.3 イランの報復宣言と現在の状況</h2>
+<p>イラン側も即座に反撃に動いた。革命防衛隊はイスラエルに向けてミサイルを発射し、バーレーン、カタール、UAEの米軍施設も攻撃したと発表した。3月1日には革命防衛隊系のタスニム通信が「イランの歴史上、最も激しい攻勢がまもなく始まる」とする声明を伝えている。</p>
+<p>国際社会では、国連安全保障理事会が緊急会合を開催。中国は即時停戦と対話再開を呼びかけ、G7外相電話会合も実施された。日本では小泉防衛相が自衛隊による邦人輸送の準備を指示し、日本郵船など海運3社がホルムズ海峡周辺の航行を停止した。</p>
+</section>
+
+<!-- ===== CHAPTER 2 ===== -->
+<section class="chapter-section" id="ch2">
+<h1 class="chapter-title">第2章　なぜイランは「敵」になったのか ── 歴史的背景</h1>
+
+<h2 id="s2-1">2.1 パフラヴィー朝と米国の蜜月</h2>
+<p>冷戦期、米国はパフラヴィー朝イラン（シャー政権）を中東における最重要同盟国として扱った。1953年、英国と共にCIAがクーデターを実行し、民主的に選出されたモサデグ首相を失脚させ、シャー（国王）の権力を復権させた。このクーデターは、イランの石油国有化を阻止することが目的だった。</p>
+<p>シャーは米国製の最新兵器で軍を強化し、中東最大級の軍事力を持つ親米国家を築いた。同時に、「上からの近代化」として西洋化・世俗化を強引に推進した。しかし、秘密警察（SAVAK）による国民の監視・弾圧、急速な欧米化によるイスラム的伝統への圧迫、そして貧富の格差の拡大が、国民各層の不満を蓄積させていった。</p>
+<div class="info-box">
+  <strong>重要：</strong>シャー政権はシーア派のイラン人による政権であった。イランは16世紀のサファヴィー朝以来一貫してシーア派が多数派の国であり、シャーもその中でのイラン人支配者だった。
+</div>
+
+<h2 id="s2-2">2.2 イラン革命（1979年）：なぜシャーは倒されたのか</h2>
+<p>1979年のイラン革命は、20世紀で最も劇的な政権交代の一つだった。左派・リベラル・イスラム主義者・都市貧困層という本来バラバラの勢力が「反シャー」で結集し、その求心力となったのが亡命先のフランスからカセットテープで説教を送り込んでいたルーホッラー・ホメイニーだった。</p>
+<p>デモが数百万人規模に膨れ上がると、中東最強クラスとされたシャーの軍隊にも動揺が広がり、最終的に軍は「中立」を宣言して介入しなかった。1979年2月にシャーが国外逃亡し、ホメイニーが帰国して革命が成立した。</p>
+<p>革命後、ホメイニーは他勢力を巧みに排除し、国民投票で「イスラム共和制」を承認させた。革命防衛隊を創設して権力を固め、最高指導者を頂点とする神権政治体制を確立した。この体制はホメイニーの死後、ハメネイ師に引き継がれ、2026年の殺害まで約35年間続いた。</p>
+
+<h2 id="s2-3">2.3 米国大使館占拠事件と決定的な断絶</h2>
+<p>1979年11月、革命の興奮が冷めやらぬ中、イラン人学生がテヘランの米国大使館を占拠し、52人の外交官を444日間にわたり人質として拘束した。シャーの引き渡しを要求した学生たちの行動は、米国世論に抜きがたい反イラン感情を植えつけた。</p>
+<p>カーター大統領の人質救出作戦は失敗に終わり、この事件は大統領選敗北の大きな要因となった。以降、米国とイランの外交関係は完全に断絶し、現在に至るまで回復していない。この事件が米国のイラン政策の根底にある感情的基盤を形成している。</p>
+
+<h2 id="s2-4">2.4 シーア派とスンナ派：1400年の分裂の構造</h2>
+<p>イスラム教は、預言者ムハンマドの死後（632年）、後継者問題を巡って分裂した。スンナ派はムハンマドの慣行（スンナ）に従う多数派で、イスラム教徒全体の約85〜90%を占める。シーア派はムハンマドの従兄弟・娘婿アリーとその子孫こそが正統な指導者だと主張する少数派で、約10〜15%を占める。</p>
+<p>680年のカルバラーの戦いでアリーの息子フサインが殺害されたことで、シーア派には「正義のために殉教する」という強烈なアイデンティティが刻まれた。この精神は現在のイランの政治文化にも色濃く反映されている。</p>
+<p>シーア派が多数派を占める国は限られており、イラン（約90%）、イラク（約60〜65%）、バーレーン（約70%）、アゼルバイジャン程度である。イランが「シーア派世界の盟主」としての自意識を持ちつつも、イスラム世界全体では構造的に孤立しやすい立場にあるのは、この人口比率が根本にある。</p>
+
+<div class="chart-container">
+  <img src="assets/charts/sectarian.png" alt="宗派分布" loading="lazy">
+  <div class="chart-caption">図2-1：イスラム教の宗派構成と中東主要国の宗派割合</div>
+</div>
+</section>
+
+<!-- ===== CHAPTER 3 ===== -->
+<section class="chapter-section" id="ch3">
+<h1 class="chapter-title">第3章　中東の地政学 ── 誰が誰の味方なのか</h1>
+
+<h2 id="s3-1">3.1 パレスチナ問題：100年の対立の原点</h2>
+<p>パレスチナ問題は中東政治の根幹にある。もともとパレスチナ地域にはアラブ人（パレスチナ人）が住んでいたが、19世紀末にヨーロッパで起きた「シオニズム」運動がユダヤ人国家の建設を目指した。1917年の英国「バルフォア宣言」がユダヤ人の「民族的故郷」建設を支持する一方、アラブ人にも独立を約束するという二枚舌外交が混乱の原点となった。</p>
+<p>第二次世界大戦でのホロコースト（ユダヤ人600万人虐殺）を経て、ユダヤ人国家建設への国際的同情が高まり、1947年に国連がパレスチナ分割決議を採択。1948年のイスラエル建国に対し、エジプト、シリア、ヨルダン、イラクなどアラブ諸国が一斉に攻撃したが（第一次中東戦争）、イスラエルが勝利した。この時、約70万人のパレスチナ人が故郷を追われ、「ナクバ（大災厄）」と呼ばれる難民問題が発生した。</p>
+<p>1967年の第三次中東戦争でイスラエルがヨルダン川西岸、ガザ地区、シナイ半島、ゴラン高原を占領。以降の入植地拡大が問題を深刻化させ、1993年のオスロ合意による和平プロセスも頓挫した。2023年10月7日のハマスによるイスラエル攻撃と、それに対するガザ大規模侵攻が、現在の中東危機の直接的なきっかけとなっている。</p>
+
+<h2 id="s3-2">3.2 イスラエルの建国・孤立・そしてアブラハム合意</h2>
+<p>イスラエルは建国以来、周囲のアラブ諸国から「パレスチナのアラブ人の土地を奪った入植者国家」として敵視されてきた。この構図が変わり始めたのが2020年のアブラハム合意である。トランプ第1期政権の仲介で、UAEとバーレーンがイスラエルと国交を正常化した。背景にあったのは「対イランの共通脅威」が「対イスラエルの敵意」を上回ったという計算だ。</p>
+<p>トランプ第2期ではサウジアラビアとの国交正常化が最大の外交目標だったが、2023年のガザ侵攻、そして今回のイラン攻撃により、サウジ国内のイスラエルへの反感が再燃し、実現はさらに困難になっている。</p>
+
+<h2 id="s3-3">3.3 サウジアラビア：スンナ派の盟主のジレンマ</h2>
+<p>サウジアラビアはイスラム教スンナ派の盟主であり、イスラム教の二大聖地（メッカとメディナ）の守護者を自認する。近年、サウジの外交は多角化しており、2023年には中国の仲介でイランと国交を回復した。今回のイラン攻撃に対しても、イスラエルの行動を非難する声明を出しつつ、米国との同盟関係は維持するという綱渡りを強いられている。</p>
+
+<h2 id="s3-4">3.4 「抵抗の枢軸」：イランの代理戦争ネットワーク</h2>
+<p>イランは正面戦闘では米国・イスラエルに勝てないことを前提に、中東各地のシーア派武装勢力を育成・支援する「代理戦争（プロキシ戦争）」戦略を展開してきた。このネットワークは「抵抗の枢軸」と呼ばれる。</p>
+
+<div class="table-wrapper">
+<table>
+  <thead><tr><th>組織</th><th>拠点</th><th>概要</th><th>現在の状況</th></tr></thead>
+  <tbody>
+    <tr><td><strong>ヒズボラ</strong></td><td>レバノン</td><td>最も強力なイラン系武装組織。数万発のロケット保有</td><td>2024年にイスラエルが幹部を多数殺害、壊滅的打撃</td></tr>
+    <tr><td><strong>ハマス</strong></td><td>パレスチナ（ガザ）</td><td>スンナ派だがイランから資金・武器援助</td><td>2023年10月7日攻撃後、指導者殺害され軍事力ほぼ壊滅</td></tr>
+    <tr><td><strong>フーシ派</strong></td><td>イエメン</td><td>シーア派系（ザイド派）。紅海で商船攻撃</td><td>紅海航行を脅かし続けているが、軍事力に限界</td></tr>
+    <tr><td><strong>イラク民兵</strong></td><td>イラク</td><td>カタイブ・ヒズボラ等。「人民動員隊」として制度化</td><td>イラン国内のデモ鎮圧支援に約800人派遣との報道</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="chart-container">
+  <img src="assets/charts/proxy_forces.png" alt="代理勢力" loading="lazy">
+  <div class="chart-caption">図3-1：「抵抗の枢軸」代理勢力の能力変化（2023年→2026年）</div>
+</div>
+
+<h2 id="s3-5">3.5 イラン・イラク戦争からフセイン政権崩壊まで</h2>
+<h3>蜜月期（1980年代）</h3>
+<p>イラン・イラク戦争（1980〜88年）では、スンナ派のフセインがシーア派多数派のイラクを支配しつつ、革命直後で軍が弱体化していたイランに侵攻。8年間で双方100万人以上が死傷した。</p>
+<h3>湾岸戦争（1990〜91年）</h3>
+<p>フセインが1990年に隣国クウェートに侵攻。米国が多国籍軍を率いてクウェートを解放した。</p>
+<h3>イラク戦争（2003年）</h3>
+<p>ブッシュ政権は「大量破壊兵器の保有」を名目に侵攻したが、WMDは発見されなかった。</p>
+<div class="highlight-box">
+  <strong>歴史の皮肉：</strong>フセイン政権崩壊後のイラクは宗派間の内戦状態に陥り、ISISの台頭を招いた。シーア派主導の新政権はイランに接近。米国がイランの最大の敵を排除して、結果的にイランの影響力を拡大させるという、壮大な戦略的失敗として歴史に刻まれている。
+</div>
+
+<h2 id="s3-6">3.6 中東関係性マップ</h2>
+<div class="chart-container">
+  <img src="assets/charts/alliance_map.png" alt="同盟関係マップ" loading="lazy">
+  <div class="chart-caption">図3-2：中東の同盟・対立関係マップ</div>
+</div>
+
+<h3>親米陣営</h3>
+<div class="table-wrapper">
+<table>
+  <thead><tr><th>国</th><th>米国との関係</th><th>イランとの関係</th></tr></thead>
+  <tbody>
+    <tr><td><strong>イスラエル</strong></td><td>最重要同盟国</td><td>最大の敵。核開発を「実存的脅威」と認識</td></tr>
+    <tr><td><strong>サウジアラビア</strong></td><td>伝統的同盟国だが近年多角化</td><td>2023年国交回復。宗派的対立あるが外交的融和も</td></tr>
+    <tr><td><strong>UAE</strong></td><td>アブラハム合意でイスラエルと国交</td><td>経済的には貿易関係あり</td></tr>
+    <tr><td><strong>バーレーン</strong></td><td>米海軍第5艦隊司令部所在</td><td>国民多数がシーア派で社会的緊張あり</td></tr>
+    <tr><td><strong>エジプト</strong></td><td>イスラエルとの和平条約保持</td><td>直接的な対立は少ないが立場は複雑</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>イラン寄り／独自路線</h3>
+<div class="table-wrapper">
+<table>
+  <thead><tr><th>国・勢力</th><th>ポジション</th></tr></thead>
+  <tbody>
+    <tr><td><strong>イラク</strong></td><td>シーア派主導政権でイランと近い。ただし米軍も駐留し板挟み</td></tr>
+    <tr><td><strong>シリア</strong></td><td>アサド政権はイラン・ロシアの支援で存続。2024年に情勢流動化</td></tr>
+    <tr><td><strong>トルコ</strong></td><td>NATO加盟国だがイスラエルを激しく批判。独自外交を展開</td></tr>
+    <tr><td><strong>カタール</strong></td><td>ハマス政治事務所を受け入れ仲介者的役割。米軍基地も所在</td></tr>
+    <tr><td><strong>オマーン</strong></td><td>イランとの伝統的対話チャンネルを持ち、仲介外交を展開</td></tr>
+    <tr><td><strong>中国</strong></td><td>イラン最大の原油顧客。即時停戦を呼びかけ</td></tr>
+    <tr><td><strong>ロシア</strong></td><td>イランと軍事的関係深い。ウクライナ戦争で余力限定的</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<!-- ===== CHAPTER 4 ===== -->
+<section class="chapter-section" id="ch4">
+<h1 class="chapter-title">第4章　核開発問題 ── なぜイランは核を求め、米国はそれを許さないのか</h1>
+
+<h2 id="s4-1">4.1 ウラン濃縮技術と核兵器のハードル</h2>
+<p>平和利用の発電用ウランは3〜5%の濃縮で済むが、核兵器には90%以上の高濃縮ウランが必要となる。技術的には、濃縮度20%を超えると兵器級への到達ハードルが急激に下がる。IAEAの報告ではイランは60%以上の濃縮に成功しており、技術的には数週間で核爆弾1個分の濃縮ウラン生産が可能な段階にあったとされる。</p>
+<div class="chart-container">
+  <img src="assets/charts/nuclear.png" alt="ウラン濃縮" loading="lazy">
+  <div class="chart-caption">図4-1：ウラン濃縮度の比較と核兵器開発のハードル</div>
+</div>
+
+<h2 id="s4-2">4.2 核合意（JCPOA）の締結と崩壊</h2>
+<p>2015年、オバマ政権はイラン核合意（JCPOA）を締結した。しかし2018年、トランプ大統領（第1期）が一方的に離脱し、「最大限の圧力」政策に転換。合意からの離脱後、イランはウラン濃縮を加速させた。2026年2月にはジュネーブで核交渉が行われ「進展があった」とされたが、わずか2日後に軍事攻撃が開始された。</p>
+
+<h2 id="s4-3">4.3 「核を持たなければ攻撃される」という教訓</h2>
+<div class="danger-box">
+  <strong>歴史的パターン：</strong>
+  <ul>
+    <li>核兵器を放棄したリビアのカダフィ → 2011年に殺害</li>
+    <li>核を持たなかったイラクのフセイン → 2003年に政権転覆</li>
+    <li>核武装に成功した北朝鮮 → 体制を維持</li>
+  </ul>
+  今回のイラン攻撃は「核不拡散」を掲げた攻撃が核拡散を促進するという皮肉な結果をもたらす可能性が高い。
+</div>
+
+<h2 id="s4-4">4.4 イスラエルの核保有と二重基準</h2>
+<p>イスラエルは80〜400発の核弾頭を保有していると推定されるが、NPTに加盟しておらずIAEAの査察も受けていない。イランの核開発を攻撃する一方でイスラエルの核保有を黙認する構造は、「二重基準」として批判されている。</p>
+</section>
+
+<!-- ===== CHAPTER 5 ===== -->
+<section class="chapter-section" id="ch5">
+<h1 class="chapter-title">第5章　イランの体制と軍事力</h1>
+
+<h2 id="s5-1">5.1 最高指導者を頂点とする神権政治の構造</h2>
+<p>イランの統治構造の最大の特徴は、選挙で選ばれる大統領の上位に、「最高指導者」という非選挙の絶対的権力者が存在することだ。最高指導者は軍事・外交の最終決定権、司法の人事権を持ち、革命防衛隊を直接指揮下に置く。形式的には民主制の要素があるが、実質的には最高指導者とその周辺による権威主義体制である。</p>
+
+<h2 id="s5-2">5.2 正規軍と革命防衛隊の二重構造</h2>
+<p>正規軍（アルテシュ、約54万5千人）は伝統的な国軍であり、革命防衛隊（約12万5千人＋バスィージ民兵）は革命体制を護持するための「第二の軍隊」である。革命防衛隊は独自の陸海空軍・情報機関・特殊部隊を擁し、海外工作を担う「コッズ部隊」は中東各地の代理勢力を指揮してきた。</p>
+
+<h2 id="s5-3">5.3 中東軍事力ランキング</h2>
+<div class="table-wrapper">
+<table>
+  <thead><tr><th>国</th><th>世界ランキング</th><th>兵員規模</th><th>特徴</th></tr></thead>
+  <tbody>
+    <tr><td><strong>トルコ</strong></td><td>約8位</td><td>約51万人</td><td>NATO加盟。中東最大の通常戦力</td></tr>
+    <tr><td><strong>エジプト</strong></td><td>約15位</td><td>約44万人</td><td>大規模な軍だが近代化に課題</td></tr>
+    <tr><td><strong>イラン</strong></td><td>約14位</td><td>約58万人</td><td>ミサイル能力は高い。装備は老朽化</td></tr>
+    <tr><td><strong>イスラエル</strong></td><td>約17位</td><td>約17万人（予備役含め約63万人）</td><td>技術力突出。核保有（非公式）。実質中東最強</td></tr>
+    <tr><td><strong>サウジアラビア</strong></td><td>約25位</td><td>約23万人</td><td>米国製最新兵器を大量購入。実戦経験に課題</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="chart-container">
+  <img src="assets/charts/military.png" alt="軍事力比較" loading="lazy">
+  <div class="chart-caption">図5-1：中東主要国の軍事力比較 ──「量のイラン・質のイスラエル・金のサウジ」</div>
+</div>
+
+<h2 id="s5-4">5.4 ハメネイ師死亡後の権力空白と反撃能力</h2>
+<p>ハメネイ師の死亡に加え、複数高官が同時に殺害されたことで指揮系統に深刻な空白が生じている。2025年末からの大規模な反政府デモが収まっていない中での外国からの攻撃は、体制にとって最も危険なシナリオである。</p>
+<div class="highlight-box">
+  <strong>残存する反撃能力：</strong>
+  <ul>
+    <li>残存する弾道ミサイルによるイスラエル・湾岸への攻撃</li>
+    <li>ホルムズ海峡の封鎖・妨害</li>
+    <li>イラクのシーア派民兵を通じた米軍施設攻撃</li>
+  </ul>
+  ただし、大規模で持続的な反撃能力は限定的と見るべき。
+</div>
+</section>
+
+<!-- ===== CHAPTER 6 ===== -->
+<section class="chapter-section" id="ch6">
+<h1 class="chapter-title">第6章　ホルムズ海峡 ── 世界経済の急所</h1>
+
+<h2 id="s6-1">6.1 世界の石油供給の20%が通過する海峡</h2>
+<p>ホルムズ海峡はペルシャ湾とオマーン湾を結ぶ幅約33kmの海峡で、毎日約2000万バレルの原油が通過する。世界の石油消費量の約20%、LNG取引量の約25%がここを通る。現実的な代替ルートはほぼ存在しない。</p>
+
+<div class="chart-container">
+  <img src="assets/charts/hormuz.png" alt="ホルムズ海峡" loading="lazy">
+  <div class="chart-caption">図6-1：ホルムズ海峡の重要性と封鎖時の日本への影響</div>
+</div>
+
+<h2 id="s6-2">6.2 封鎖された場合の影響</h2>
+<ul>
+  <li>原油価格は1バレル100〜140ドル以上に急騰</li>
+  <li>迂回パイプラインの余剰能力は日量420万バレル程度にとどまり、日量2000万バレルの損失の大半は代替不可能</li>
+  <li>喜望峰経由の迂回は航行距離が約5,000km延長、所要日数10〜14日増加</li>
+  <li>クウェート、イラク、カタールからの石油・ガス供給はほぼ完全に遮断</li>
+  <li>IEA加盟国の戦略石油備蓄（約15億バレル、約90日分）の放出でも長期封鎖には耐えられない</li>
+</ul>
+
+<h2 id="s6-3">6.3 日本への影響</h2>
+<div class="danger-box">
+  <strong>日本はホルムズ海峡問題で最も脆弱な先進国の一つ</strong>
+  <ul>
+    <li>原油輸入の約9割を中東に依存、うち約74〜87%がホルムズ海峡経由</li>
+    <li>封鎖された場合、GDPが約3%押し下げられるとの試算</li>
+    <li>石油備蓄は約251日分あるが、長期封鎖には対応困難</li>
+    <li>ガソリン価格は1リットルあたり180〜200円超に達する可能性</li>
+  </ul>
+  2026年3月1日現在、日本郵船など海運3社はすでにホルムズ海峡周辺の航行を停止。
+</div>
+</section>
+
+<!-- ===== CHAPTER 7 ===== -->
+<section class="chapter-section" id="ch7">
+<h1 class="chapter-title">第7章　国際秩序の限界 ── アメリカの一国主義と世界の沈黙</h1>
+
+<h2 id="s7-1">7.1 国連安保理はなぜ止められないのか</h2>
+<p>国連安全保障理事会は、P5が拒否権を持つため、米国の軍事行動を止めることは構造的に不可能である。</p>
+<div class="info-box">
+  <strong>制度の「仕様」：</strong>第二次世界大戦後の国際秩序は、大国間の直接衝突を避けることを最優先に設計された。大国の行動を「制御」するためではなく、大国同士が戦争しないための仕組みだった。結果として、大国の一方的行動に対して国際機関は無力な構造が内蔵されている。
+</div>
+
+<h2 id="s7-2">7.2 NATOの役割と限界</h2>
+<p>NATOの管轄は基本的に北大西洋地域であり、中東での紛争に直接関与する仕組みにはなっていない。トルコがイスラエルを批判しつつも軍事的に対立しないのは、このフレームワークの中での制約を示している。</p>
+
+<h2 id="s7-3">7.3 覇権国の構造的インセンティブ</h2>
+<p>米国の行動は一人の大統領の暴走だけでは説明できない。軍産複合体、イスラエル・ロビー、選挙政治、安全保障エスタブリッシュメントの利害が収斂した結果として軍事行動が選択される。「イランに核を持たせない」こと自体は超党派的な共通認識である。</p>
+
+<h2 id="s7-4">7.4 中国・ロシアの立場と「新冷戦」の可能性</h2>
+<p>中国はイランの最大の原油顧客であり、ホルムズ海峡封鎖は中国のエネルギー安全保障を直撃する。もし中国がイラン問題で米国に正面から対抗した場合、「新冷戦」的な構造がより鮮明になる。ロシアはウクライナ戦争を抱え、中東に軍事的に介入する余力は限られている。</p>
+
+<h2 id="s7-5">7.5 ベネズエラの前例が意味すること</h2>
+<p>2026年初頭のベネズエラへの軍事介入の「成功体験」がトランプ政権の軍事行動の敷居を下げたとの分析がある。</p>
+<div class="highlight-box">
+  <strong>「世界の沈黙」の構造：</strong>多くの国にとって米国が最大の貿易相手・安全保障パートナーである以上、米国の行動に正面から異を唱えること自体が短期的には国益に反する可能性が高い。これが「世界の沈黙」の根本的な理由であり、国際秩序の最も脆弱な部分である。
+</div>
+</section>
+
+<!-- ===== CHAPTER 8 ===== -->
+<section class="chapter-section" id="ch8">
+<h1 class="chapter-title">第8章　今後の展望</h1>
+
+<h2 id="s8-1">8.1 最大の変数：トランプ政権は何を目指しているのか</h2>
+<p>トランプ大統領は出口戦略について「長期間かけて全面制圧するか、2〜3日で終結させ『核・ミサイル計画を再構築するなら数年後に再び会おう』と通告するかできる」と語っている。つまり、<strong>米国側にも明確なゴールが固まっていない可能性がある</strong>。これ自体がリスク要因で、戦略目標を入念に見極めたとは言い難く、軍事介入の敷居は下がり続けているとの分析もある。</p>
+<div class="chart-container">
+  <img src="assets/charts/trump_strategy.png" alt="トランプ戦略" loading="lazy">
+  <div class="chart-caption">図8-1：トランプ政権の戦略目標の不透明性</div>
+</div>
+<div class="danger-box">
+  <strong>外交はカバーストーリーだったのか？</strong><br>
+  識者は「核協議自体が、空母打撃群を配備するまでの時間稼ぎだった可能性がある」と指摘している。2月26日にジュネーブで「進展あり」とされた交渉のわずか2日後に攻撃が始まったことは、外交がカバーストーリーだった疑いを強める。
+</div>
+
+<h2 id="s8-2">8.2 短期（数日〜2週間）：報復の連鎖が最大のリスク</h2>
+<p>革命防衛隊は報復を宣言しているが、トランプ大統領は「イランが報復するなら見たことのない力で攻撃する」と警告している。<strong>イランが大規模報復を行えば米国はさらなる攻撃の口実を得る。逆に報復を控えれば体制の威信が失われ国内の求心力が崩壊する。</strong></p>
+<div class="chart-container">
+  <img src="assets/charts/retaliation_dilemma.png" alt="報復のジレンマ" loading="lazy">
+  <div class="chart-caption">図8-2：イランの「報復のジレンマ」── どちらを選んでも代償がある構造</div>
+</div>
+<p>最も合理的な選択は、<strong>限定的かつ象徴的な報復</strong>（イスラエルへのミサイル数発、湾岸の米軍施設への散発攻撃程度）を行い、「面目は保った」として内部的に収束を図ることだ。ただし、指揮系統の混乱の中で合理的な判断が下せるかは不明。</p>
+<div class="highlight-box">
+  <strong>ホルムズ海峡について：</strong>事実上の封鎖が始まりつつあり、イラン海軍が商船三井に航行禁止を通告したとの報道もある。ただし完全封鎖は、中国というイランの最大の経済パートナーのエネルギー供給を直撃するため、<strong>イランにとっても自傷行為になる</strong>。部分的・一時的な妨害にとどまる可能性が高い。
+</div>
+
+<h2 id="s8-3">8.3 中期（数週間〜数ヶ月）：3つのシナリオ、ただし確率は均等ではない</h2>
+<div class="chart-container">
+  <img src="assets/charts/scenarios_updated.png" alt="シナリオ分析" loading="lazy">
+  <div class="chart-caption">図8-3：中期シナリオ分析 ── 蓋然性の順に3つの可能性</div>
+</div>
+
+<h3>シナリオ1（最も蓋然性が高い）：革命防衛隊主導の体制維持＝「IRGC共和国」化</h3>
+<p>革命防衛隊が弾圧を強化して体制を維持。テヘランは抗議運動を「外国の陰謀」と位置づけ、地域的な挑発で抑止力を再構築する（Stimson Center）。一部のアナリストはこれを「IRGC共和国」と呼んでいる。<strong>ハメネイ師という宗教的権威を失った後の体制は、イスラム神権政治というよりも、革命防衛隊による軍事政権に近い形態になりうる。</strong></p>
+<p>2022年の「女性・命・自由」運動でも、2025年末のデモでも、治安部隊は最終的に体制側に忠実だった。このパターンが今回も繰り返される可能性が最も高い。</p>
+
+<h3>シナリオ2（可能性はあるが不確実）：体制の段階的崩壊</h3>
+<p>ハドソン研究所の分析では「イスラム共和制は死につつある。2026年を権威・結束・能力を保持したまま乗り切ることはできない」（Hudson Institute）。経済崩壊（食品インフレ70%超、リアル通貨の暴落）、代理勢力の弱体化、国内デモ、指導部殺害の複合圧力が臨界点を超える可能性がある。</p>
+<div class="info-box">
+  <strong>重要な留保：</strong>たとえ体制が倒れたとしても、民主制だけでなく、さらなる聖職者支配や軍事支配など多様なアウトカムがあり得る（House of Commons Library）。<strong>「体制崩壊＝民主化」ではない。</strong>
+</div>
+
+<h3>シナリオ3（最も望ましいが最も困難）：国際調停による停戦と交渉</h3>
+<p>暫定評議会が機能し中国やオマーンの仲介で停戦合意に至るシナリオ。しかしトランプ政権が求める核開発の完全放棄はイランのどの勢力にも受け入れ困難。交渉相手の不在が最大の障壁。</p>
+
+<h2 id="s8-4">8.4 体制転覆の蓋然性：なぜ倒れにくいのか</h2>
+<div class="chart-container">
+  <img src="assets/charts/regime_resilience.png" alt="体制の耐久性" loading="lazy">
+  <div class="chart-caption">図8-4：イラン体制の耐久性と脆弱性 ── 存続要因 vs 崩壊要因</div>
+</div>
+
+<h3>体制が存続しやすい構造的理由</h3>
+<p>一番大きいのは、<strong>革命防衛隊が「単なる軍隊」ではない</strong>ということだ。建設・金融・住宅・通信などの巨大な経済帝国を持ち、体制が倒れたら莫大な経済利権を失う。だから体制防衛に対する動機が異常に強い。</p>
+<p><strong>地上軍の投入なしに8500万人の国を外から崩壊させた前例はほとんどない。</strong>弾圧のインフラと意思の両方が存在しており、2025年だけで1500人以上が処刑され、21,000人が逮捕された。</p>
+
+<h3>しかし今回は前例のない要素がある</h3>
+<p>過去のデモとの決定的な違いは、<strong>「最高指導者が物理的にいなくなった」</strong>こと。また、<strong>経済の崩壊度合いが過去と段違い</strong>であり、食品インフレ70%超、リアル記録的安値、世界銀行がマイナス成長を予測している。</p>
+
+<div class="chart-container">
+  <img src="assets/charts/historical_comparison.png" alt="歴史的比較" loading="lazy">
+  <div class="chart-caption">図8-5：権威主義体制の崩壊/存続の歴史的比較</div>
+</div>
+
+<div class="highlight-box">
+  <strong>「転覆」の定義が重要：</strong>「イスラム共和制」の完全崩壊→民主政権の蓋然性は低い。しかし実質的な権力構造が大きく変わる可能性はある。最もありそうなのは「IRGC共和国」── 宗教的権威ではなく革命防衛隊の軍事力を基盤とする体制への<strong>変質</strong>だ。
+</div>
+
+<h2 id="s8-5">8.5 長期的な構造変化</h2>
+<p><strong>第一に</strong>、イランは「生き延びたこと自体を勝利と解釈する」傾向がある。体制が存続すれば、同様のリスクテイクの意欲が再び高まる可能性がある。</p>
+<p><strong>第二に</strong>、湾岸諸国は「もう一つのイランとの紛争は許容できない」と強調しており、自国の領土がイランへの攻撃に使われることを拒否するシグナルを送っている（Stimson Center）。中東諸国が米国に無条件で追従するわけではない。</p>
+<p><strong>第三に</strong>、金融市場は「限定攻撃→収束」シナリオを織り込んでおり、<strong>泥沼化した場合の下振れリスクは大きい</strong>。</p>
+<p>核不拡散体制への打撃は最大の長期的懸念であり、サウジアラビア、トルコなどで核武装の議論が加速する可能性がある。BRICSや上海協力機構など非西側フレームワークの求心力が高まる契機ともなりうる。</p>
+
+<h2 id="s8-6">8.6 結論：最も現実的な見通し</h2>
+<div class="danger-box">
+  <strong>最も蓋然性の高い展開</strong><br>
+  「混乱を伴いつつも、革命防衛隊を中心とする体制がしぶとく存続する」。イラン体制は過去40年以上にわたり、戦争、制裁、大規模デモ、指導者の死を乗り越えてきた。米軍の地上部隊投入がない限り、外部から体制を完全に崩壊させることは困難だ。
+</div>
+<p>ただし、存続したとしても<strong>「前と同じイラン」ではない</strong>。宗教的権威を失い軍事組織が全面に出た体制は、より予測不能でより攻撃的になりうる。ホルムズ海峡の不安定化は数週間〜数ヶ月は続く可能性がある。</p>
+<div class="info-box">
+  <strong>体制転覆の時間軸：</strong>短期的（数週間〜数ヶ月）にはおそらくNo。中期的（1〜2年）には可能性が否定できない。ただし倒れた場合に来るのは、民主化よりも軍事政権化や内戦リスクの方が蓋然性が高い。だからこそ湾岸諸国は「イラン体制の急激な崩壊」を必ずしも歓迎していない。
+</div>
+<p>最も避けたいのは報復の連鎖がエスカレートし大国間対立に発展すること。現時点でその蓋然性は低いがゼロではない。世界は第二次世界大戦後に構築された国際秩序の根本的な再編期に入りつつある。</p>
+</section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+  <p>2026年3月1日作成 ── 情勢分析レポート</p>
+</div>
+
+<!-- Back to top button -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#9650;</button>
+
+<!-- Lightbox for chart zoom -->
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('active')">
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+// Back to top visibility
+window.addEventListener('scroll', () => {
+  document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 400);
+});
+
+// Chart lightbox
+document.querySelectorAll('.chart-container img').forEach(img => {
+  img.addEventListener('click', () => {
+    document.getElementById('lightboxImg').src = img.src;
+    document.getElementById('lightbox').classList.add('active');
+  });
+});
+
+// Active nav highlight
+const sections = document.querySelectorAll('.chapter-section');
+const navLinks = document.querySelectorAll('.nav-bar a');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { threshold: 0.15 });
+sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
